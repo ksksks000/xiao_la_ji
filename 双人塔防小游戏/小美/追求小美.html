@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>追求小美 ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(145deg, #fff5f7 0%, #ffe8ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .game-container {
+            background: white;
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 135, 0.2);
+            width: 440px;
+            max-width: 95vw;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b8a, #ff8fa3, #ff6b8a);
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #d6336c;
+            margin: 10px 0 6px;
+        }
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mei-area {
+            position: relative;
+            margin: 10px auto 16px;
+        }
+        .mei-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #ffb6c1, #ff6b8a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(255, 107, 138, 0.3);
+            transition: transform 0.3s;
+        }
+        .mei-avatar.bounce {
+            animation: bounce 0.5s ease;
+        }
+        .mei-avatar.happy { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+        .mei-avatar.sad { background: linear-gradient(135deg, #a8c0ff, #8ec5fc); }
+        .mei-avatar.angry { background: linear-gradient(135deg, #f7797d, #FBD786); }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-8px); }
+        }
+
+        .mei-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d6336c;
+            margin-top: 8px;
+        }
+        .mei-mood {
+            font-size: 14px;
+            color: #666;
+            margin: 4px 0 14px;
+            min-height: 22px;
+        }
+
+        .affection-bar-container {
+            background: #f0f0f0;
+            border-radius: 14px;
+            height: 18px;
+            overflow: hidden;
+            margin: 10px 0 6px;
+            position: relative;
+        }
+        .affection-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b8a, #ff4757);
+            border-radius: 14px;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .affection-text {
+            font-size: 14px;
+            color: #d6336c;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+        .affection-text span {
+            font-size: 20px;
+        }
+
+        .scene-box {
+            background: #fef8f9;
+            border: 2px solid #ffe0e6;
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin: 10px 0 16px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scene-text {
+            font-size: 17px;
+            color: #444;
+            line-height: 1.6;
+        }
+        .scene-text .highlight {
+            color: #d6336c;
+            font-weight: bold;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .choice-btn {
+            padding: 14px 18px;
+            border: 2px solid #ffe0e6;
+            border-radius: 14px;
+            background: white;
+            font-size: 16px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .choice-btn:hover:not(:disabled) {
+            border-color: #ff6b8a;
+            background: #fff0f3;
+            color: #d6336c;
+            transform: scale(1.02);
+        }
+        .choice-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .choice-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .choice-btn.correct {
+            border-color: #2ed573;
+            background: #e8faf0;
+            color: #2ed573;
+        }
+        .choice-btn.wrong {
+            border-color: #ff6b81;
+            background: #fff0f0;
+            color: #ff6b81;
+        }
+
+        .message {
+            font-size: 15px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin: 8px 0;
+            min-height: 24px;
+            transition: all 0.3s;
+        }
+        .message.success {
+            background: #e8faf0;
+            color: #2ed573;
+        }
+        .message.fail {
+            background: #fff0f0;
+            color: #ff6b81;
+        }
+        .message.info {
+            background: #f0f4ff;
+            color: #5b8def;
+        }
+
+        .reset-btn {
+            margin-top: 14px;
+            padding: 10px 28px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff6b8a, #ff4757);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+        .heart-particle {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.5) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(-300px) scale(1.2) rotate(45deg); }
+        }
+
+        .footer {
+            margin-top: 14px;
+            font-size: 12px;
+            color: #bbb;
+        }
+        .reset-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>💕 追求小美</h1>
+    <p class="subtitle">你能打动她的心吗？</p>
+
+    <div class="mei-area">
+        <div class="mei-avatar" id="meiAvatar">👩</div>
+        <div class="mei-name">小美</div>
+        <div class="mei-mood" id="meiMood">😊 今天心情不错</div>
+    </div>
+
+    <div class="affection-text">
+        好感度：<span id="affectionDisplay">0</span> / 100 ❤️
+    </div>
+    <div class="affection-bar-container">
+        <div class="affection-bar" id="affectionBar"></div>
+    </div>
+
+    <div class="scene-box">
+        <div class="scene-text" id="sceneText">你们刚认识，打个招呼吧 👋</div>
+    </div>
+
+    <div class="choices" id="choicesContainer">
+        <button class="choice-btn" data-choice="0">☀️ 热情地打招呼："你好！"</button>
+        <button class="choice-btn" data-choice="1">😎 假装高冷，微微点头</button>
+        <button class="choice-btn" data-choice="2">🎸 直接开始弹吉他唱歌</button>
+    </div>
+
+    <div class="message" id="messageBox"></div>
+
+    <div class="reset-container">
+        <button class="reset-btn" id="resetBtn">🔄 重新追求</button>
+    </div>
+    <div class="footer">❤️ 每个选择都会影响小美对你的好感</div>
+</div>
+
+<div class="hearts-container" id="heartsContainer"></div>
+
+<script>
+const stages = [
+    {
+        scene: '你们刚认识，打个招呼吧 👋',
+        question: '你该怎么开口？',
+        choices: [
+            { text: '☀️ 热情地打招呼："你好！"', effect: 10, response: '"你好呀！你笑起来好阳光～" 😊', mood: '开心' },
+            { text: '😎 假装高冷，微微点头', effect: 2, response: '小美有点疑惑地看了你一眼 🤔', mood: '疑惑' },
+            { text: '🎸 直接开始弹吉他唱歌', effect: -5, response: '"啊？我们才第一次见面诶……" 😅', mood: '尴尬' },
+        ]
+    },
+    {
+        scene: '你们开始聊天了，小美说喜欢看电影 🎬',
+        question: '你该怎么接话？',
+        choices: [
+            { text: '🍿 "我也超爱看电影！最近看了哪部？"', effect: 12, response: '"真的吗？最近《泰坦尼克号》重映了我还想看！" 🥰', mood: '开心' },
+            { text: '📱 低头刷手机说"哦哦"', effect: -8, response: '小美觉得你不太感兴趣…… 😞', mood: '失落' },
+            { text: '💪 "看电影多没意思，去健身房啊"', effect: -10, response: '"呃……好吧" 小美翻了个白眼 🙄', mood: '无语' },
+        ]
+    },
+    {
+        scene: '小美说今天是她生日 🎂',
+        question: '你准备了什么？',
+        choices: [
+            { text: '🎁 偷偷拿出准备好的礼物', effect: 20, response: '"天哪！你竟然记得！" 小美感动得眼眶红了 😭❤️', mood: '感动' },
+            { text: '💬 只说了一句"生日快乐"', effect: 3, response: '"谢谢……" 气氛有点尴尬 😅', mood: '平淡' },
+            { text: '🍜 "走，我请你吃拉面"', effect: 5, response: '"好吧……虽然有点随便" 勉强笑了笑 😊', mood: '勉强开心' },
+        ]
+    },
+    {
+        scene: '下雨了，你们只有一把伞 ☔',
+        question: '你会怎么做？',
+        choices: [
+            { text: '🌂 把伞都给她，自己淋雨', effect: 15, response: '"你头发都湿了……谢谢" 她帮你擦了擦 😳❤️', mood: '心动' },
+            { text: '🤝 两人一起撑伞靠近她', effect: 10, response: '你们的肩膀碰在一起，空气都变甜了 💕', mood: '害羞' },
+            { text: '🏃 自己跑掉说"下次见"', effect: -15, response: '小美愣在原地，雨水打在脸上 😢', mood: '伤心' },
+        ]
+    },
+    {
+        scene: '朋友说小美好像对你有好感 💌',
+        question: '你要怎么回应？',
+        choices: [
+            { text: '💖 鼓起勇气去表白', effect: 25, response: '"其实……我也喜欢你很久了" 小美脸红得像苹果 🍎❤️', mood: '害羞开心' },
+            { text: '😅 假装没听见转移话题', effect: -5, response: '小美在旁边听到了，有点失落 😔', mood: '失落' },
+            { text: '📋 "先列个优缺点清单分析一下"', effect: -20, response: '"你……是在面试我吗？！" 小美气呼呼走了 😤', mood: '生气' },
+        ]
+    },
+    {
+        scene: '💍 最终时刻……',
+        question: '你单膝跪地，拿出戒指：',
+        choices: [
+            { text: '❤️ "小美，做我女朋友好吗？"', effect: 30, response: '🥰 全剧终：小美答应了！你们幸福地在一起了！', mood: '幸福', final: true },
+            { text: '😬 "呃……那个……" 支支吾吾', effect: -10, response: '😢 你错过了机会，小美转身离开了……', mood: '伤心', final: true },
+            { text: '🤣 "开玩笑的哈哈" 把戒指收回去', effect: -30, response: '💔 小美气得一个星期没理你……', mood: '暴怒', final: true },
+        ]
+    }
+];
+
+let currentStage = 0;
+let affection = 0;
+let isPlaying = false;
+let gameOver = false;
+
+const avatarEl = document.getElementById('meiAvatar');
+const moodEl = document.getElementById('meiMood');
+const affectionDisplay = document.getElementById('affectionDisplay');
+const affectionBar = document.getElementById('affectionBar');
+const sceneText = document.getElementById('sceneText');
+const choicesContainer = document.getElementById('choicesContainer');
+const messageBox = document.getElementById('messageBox');
+const heartsContainer = document.getElementById('heartsContainer');
+
+function setMood(text, avatarClass) {
+    moodEl.textContent = text;
+    avatarEl.className = 'mei-avatar';
+    if (avatarClass) avatarEl.classList.add(avatarClass);
+}
+
+function updateAffection() {
+    const val = Math.min(100, Math.max(0, affection));
+    affectionDisplay.textContent = val;
+    affectionBar.style.width = val + '%';
+}
+
+function showMessage(text, type) {
+    messageBox.className = 'message';
+    if (type) messageBox.classList.add(type);
+    messageBox.textContent = text;
+}
+
+function spawnHearts(count = 12) {
+    for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+        heart.textContent = ['❤️','💕','💗','💖','💝','🌸','✨'][Math.floor(Math.random()*7)];
+        heart.style.left = (10 + Math.random() * 80) + '%';
+        heart.style.top = (30 + Math.random() * 40) + '%';
+        heart.style.animationDuration = (1.5 + Math.random() * 1.2) + 's';
+        heart.style.fontSize = (18 + Math.random() * 24) + 'px';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+function loadStage() {
+    if (gameOver || currentStage >= stages.length) return;
+    const stage = stages[currentStage];
+    sceneText.innerHTML = stage.scene;
+
+    choicesContainer.innerHTML = '';
+    stage.choices.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = c.text;
+        btn.addEventListener('click', () => handleChoice(idx));
+        choicesContainer.appendChild(btn);
+    });
+    messageBox.className = 'message';
+    messageBox.textContent = '';
+}
+
+function handleChoice(index) {
+    if (isPlaying || gameOver) return;
+    isPlaying = true;
+
+    const stage = stages[currentStage];
+    const choice = stage.choices[index];
+    if (!choice) return;
+
+    document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+
+    const btns = document.querySelectorAll('.choice-btn');
+    btns.forEach((b, i) => {
+        if (i === index) {
+            b.classList.add(choice.effect > 0 ? 'correct' : 'wrong');
+        } else {
+            b.disabled = true;
+        }
+    });
+
+    affection = Math.min(100, Math.max(0, affection + choice.effect));
+    updateAffection();
+    showMessage(choice.response, choice.effect > 0 ? 'success' : 'fail');
+
+    let moodText = choice.mood ? `小美感觉：${choice.mood}` : '😶';
+    setMood(moodText, choice.effect > 15 ? 'happy' : choice.effect < -5 ? 'angry' : undefined);
+    avatarEl.classList.add('bounce');
+    setTimeout(() => avatarEl.classList.remove('bounce'), 600);
+
+    if (choice.effect > 10) spawnHearts(6);
+    if (choice.effect > 20) spawnHearts(10);
+
+    if (choice.final) {
+        gameOver = true;
+        if (affection >= 50 && choice.effect > 0) {
+            spawnHearts(30);
+            setTimeout(() => spawnHearts(20), 800);
+        }
+        return;
+    }
+
+    setTimeout(() => {
+        currentStage++;
+        if (currentStage >= stages.length) {
+            gameOver = true;
+            sceneText.innerHTML = affection >= 60
+                ? '🎉🎉🎉 恭喜！你成功追到了小美！ 🎉🎉🎉'
+                : '😅 好感度不够……小美说"我们还是做朋友吧"';
+            choicesContainer.innerHTML = '';
+            if (affection >= 60) spawnHearts(30);
+        } else {
+            loadStage();
+        }
+        isPlaying = false;
+    }, 1800);
+}
+
+function resetGame() {
+    currentStage = 0;
+    affection = 0;
+    gameOver = false;
+    isPlaying = false;
+    updateAffection();
+    setMood('😊 今天心情不错');
+    avatarEl.className = 'mei-avatar';
+    showMessage('', '');
+    loadStage();
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    resetGame();
+    spawnHearts(8);
+});
+
+loadStage();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热点追踪 - 实时新闻查询</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1 class="logo">🔥 热点追踪</h1>
+            <p class="subtitle">全网热点，一键掌握</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <div class="search-bar">
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="输入关键词，追踪全网热点..."
+                    autocomplete="off"
+                >
+                <select id="timeFilter" class="time-filter">
+                    <option value="day">过去24小时</option>
+                    <option value="week">过去一周</option>
+                    <option value="month">过去一月</option>
+                </select>
+                <button id="searchBtn" class="search-btn">
+                    <span class="btn-text">追踪热点</span>
+                    <span class="btn-spinner" id="btnSpinner"></span>
+                </button>
+            </div>
+            <div class="history-section" id="historySection">
+                <span class="history-label">最近搜索：</span>
+                <div class="history-tags" id="historyTags"></div>
+            </div>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">正在抓取全网热点...</p>
+        </div>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <section class="news-grid" id="newsGrid"></section>
+    </main>
+
+    <footer class="footer">
+        <p>热点追踪 &copy; 2026 | 数据来源：GNews API</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

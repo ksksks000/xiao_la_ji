@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霓虹塔防 - 双人对战</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="startScreen" class="overlay">
+        <div class="start-box">
+            <h1 class="game-title">NEON TOWER<br>DEFENSE</h1>
+            <p class="subtitle">霓虹塔防 · 双人通关</p>
+            <div class="rules">
+                <div class="rule-item"><span class="rule-icon blue">◆</span> 蓝方操作左侧区域</div>
+                <div class="rule-item"><span class="rule-icon red">◆</span> 红方操作右侧区域</div>
+                <div class="rule-item">🖱️ 点击面板选择塔/兵种，再点击战场放置</div>
+                <div class="rule-item">⚔️ 双方合作抵御波次，同时可互相进攻</div>
+                <div class="rule-item">🏆 双方都存活即通关，任一方阵亡则失败</div>
+            </div>
+            <button id="startBtn" class="neon-btn">开始通关</button>
+        </div>
+    </div>
+
+    <div id="levelCompleteScreen" class="overlay" style="display:none;">
+        <div class="start-box">
+            <h2 class="level-complete-title">LEVEL CLEAR</h2>
+            <p class="level-name" id="levelCompleteName"></p>
+            <p class="level-sub">双方基地均存活，合作通关！</p>
+            <button id="nextLevelBtn" class="neon-btn">下一关</button>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="overlay" style="display:none;">
+        <div class="gameover-box">
+            <h2 id="winnerText" class="winner-text"></h2>
+            <p class="gameover-sub" id="gameoverSub"></p>
+            <div class="gameover-btns">
+                <button id="retryBtn" class="neon-btn">重试本关</button>
+                <button id="restartBtn" class="neon-btn secondary-btn">返回首页</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="pauseBtn" class="pause-btn" style="display:none;">⏸ 暂停</button>
+
+    <div id="p1Panel" class="player-panel left-panel">
+        <div class="panel-header">
+            <span class="player-label blue-label">BLUE</span>
+            <span class="gold-display"><span class="gold-icon">◆</span> <span id="p1Gold">200</span></span>
+        </div>
+        <div class="hp-bar-container">
+            <div id="p1HpBar" class="hp-bar blue-hp" style="width:100%"></div>
+            <span id="p1HpText" class="hp-text">100</span>
+        </div>
+        <div class="section-label">防御塔</div>
+        <div class="tower-buttons">
+            <button class="tower-btn" data-player="1" data-type="archer">
+                <canvas class="tower-icon-canvas" width="36" height="36"></canvas>
+                <span class="btn-label">弓箭塔</span>
+                <span class="btn-cost">50◆</span>
+            </button>
+            <button class="tower-btn" data-player="1" data-type="cannon">
+                <canvas class="tower-icon-canvas" width="36" height="36"></canvas>
+                <span class="btn-label">炮塔</span>
+                <span class="btn-cost">100◆</span>
+            </button>
+            <button class="tower-btn" data-player="1" data-type="freeze">
+                <canvas class="tower-icon-canvas" width="36" height="36"></canvas>
+                <span class="btn-label">冰冻塔</span>
+                <span class="btn-cost">75◆</span>
+            </button>
+        </div>
+        <div class="section-label">派遣兵种</div>
+        <div class="unit-buttons">
+            <button class="unit-btn" data-player="1" data-type="swarm">
+                <span class="btn-label">小怪群</span>
+                <span class="btn-cost">40◆</span>
+            </button>
+            <button class="unit-btn" data-player="1" data-type="elite">
+                <span class="btn-label">精英怪</span>
+                <span class="btn-cost">80◆</span>
+            </button>
+        </div>
+        <div class="wave-display">波次 <span id="p1Wave">0</span>/<span id="p1MaxWave">5</span> <span class="wave-timer" id="p1WaveTimer">15s</span></div>
+    </div>
+
+    <div id="p2Panel" class="player-panel right-panel">
+        <div class="panel-header">
+            <span class="player-label red-label">RED</span>
+            <span class="gold-display"><span class="gold-icon">◆</span> <span id="p2Gold">200</span></span>
+        </div>
+        <div class="hp-bar-container">
+            <div id="p2HpBar" class="hp-bar red-hp" style="width:100%"></div>
+            <span id="p2HpText" class="hp-text">100</span>
+        </div>
+        <div class="section-label">防御塔</div>
+        <div class="tower-buttons">
+            <button class="tower-btn" data-player="2" data-type="archer">
+                <canvas class="tower-icon-canvas" width="36" height="36"></canvas>
+                <span class="btn-label">弓箭塔</span>
+                <span class="btn-cost">50◆</span>
+            </button>
+            <button class="tower-btn" data-player="2" data-type="cannon">
+                <canvas class="tower-icon-canvas" width="36" height="36"></canvas>
+                <span class="btn-label">炮塔</span>
+                <span class="btn-cost">100◆</span>
+            </button>
+            <button class="tower-btn" data-player="2" data-type="freeze">
+                <canvas class="tower-icon-canvas" width="36" height="36"></canvas>
+                <span class="btn-label">冰冻塔</span>
+                <span class="btn-cost">75◆</span>
+            </button>
+        </div>
+        <div class="section-label">派遣兵种</div>
+        <div class="unit-buttons">
+            <button class="unit-btn" data-player="2" data-type="swarm">
+                <span class="btn-label">小怪群</span>
+                <span class="btn-cost">40◆</span>
+            </button>
+            <button class="unit-btn" data-player="2" data-type="elite">
+                <span class="btn-label">精英怪</span>
+                <span class="btn-cost">80◆</span>
+            </button>
+        </div>
+        <div class="wave-display">波次 <span id="p2Wave">0</span>/<span id="p2MaxWave">5</span> <span class="wave-timer" id="p2WaveTimer">15s</span></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
