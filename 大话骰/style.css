@@ -1,0 +1,1031 @@
+:root {
+    --bg-dark: #1a0a0a;
+    --bg-main: #2a1010;
+    --bg-card: #3a1818;
+    --bg-card-light: #4a2020;
+    --gold: #d4a847;
+    --gold-light: #f0d080;
+    --gold-dark: #a07828;
+    --red: #c0392b;
+    --red-dark: #8b1a1a;
+    --red-light: #e74c3c;
+    --ivory: #f5f0e8;
+    --ivory-dim: #b0a898;
+    --green: #27ae60;
+    --green-dark: #1e8449;
+    --text-primary: #f5f0e8;
+    --text-secondary: #b0a898;
+    --text-gold: #d4a847;
+    --shadow-gold: rgba(212, 168, 71, 0.3);
+    --shadow-red: rgba(192, 57, 43, 0.4);
+    --dice-bg: #f5f0e8;
+    --dice-dot: #1a0a0a;
+    --dice-border: #d4a847;
+    --cup-bg: #5a2828;
+    --cup-border: #d4a847;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+body {
+    background: linear-gradient(180deg, #1a0a0a 0%, #2a1010 40%, #1a0808 100%);
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.setup-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 24px 32px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.dice-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.deco-dice {
+    width: 40px;
+    height: 40px;
+    background: var(--dice-bg);
+    border: 2px solid var(--dice-border);
+    border-radius: 8px;
+    display: inline-block;
+    position: relative;
+    animation: decoFloat 3s ease-in-out infinite;
+}
+
+.deco-dice:nth-child(2) { animation-delay: 0.5s; }
+.deco-dice:nth-child(3) { animation-delay: 1s; }
+
+@keyframes decoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.game-title {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 2px 8px var(--shadow-gold), 0 0 30px rgba(212, 168, 71, 0.2);
+    letter-spacing: 8px;
+    line-height: 1.2;
+}
+
+.game-subtitle {
+    font-size: 14px;
+    color: var(--ivory-dim);
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.setup-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-size: 13px;
+    color: var(--text-gold);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.player-count-selector {
+    display: flex;
+    gap: 10px;
+}
+
+.count-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--gold-dark);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.count-btn.active {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+    box-shadow: 0 0 16px var(--shadow-gold);
+}
+
+.count-btn:active {
+    transform: scale(0.95);
+}
+
+.player-setup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-setup-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 168, 71, 0.15);
+}
+
+.player-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.player-tag.you {
+    background: var(--green);
+    color: #fff;
+}
+
+.player-tag.ai {
+    background: var(--red);
+    color: #fff;
+}
+
+.player-name-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--ivory);
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+.player-name-input::placeholder {
+    color: var(--ivory-dim);
+}
+
+.rule-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 168, 71, 0.15);
+}
+
+.rule-label {
+    font-size: 15px;
+    color: var(--ivory);
+}
+
+.toggle-switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-card-light);
+    border-radius: 28px;
+    transition: all var(--transition-normal);
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    bottom: 3px;
+    background: var(--ivory);
+    border-radius: 50%;
+    transition: all var(--transition-normal);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--gold);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: var(--bg-dark);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 16px var(--shadow-gold);
+    margin-top: auto;
+}
+
+.primary-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 8px var(--shadow-gold);
+}
+
+.primary-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pulse-btn {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 16px var(--shadow-gold); }
+    50% { box-shadow: 0 4px 28px var(--shadow-gold), 0 0 40px rgba(212, 168, 71, 0.15); }
+}
+
+.btn-icon {
+    margin-right: 6px;
+}
+
+#game-screen {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px 16px;
+    gap: 8px;
+}
+
+#game-screen.active {
+    display: flex;
+}
+
+.opponents-area {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.opponent-card {
+    flex: 1;
+    max-width: 160px;
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid rgba(212, 168, 71, 0.15);
+    text-align: center;
+    transition: all var(--transition-normal);
+}
+
+.opponent-card.active-turn {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px var(--shadow-gold);
+}
+
+.opponent-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.opponent-score {
+    font-size: 11px;
+    color: var(--ivory-dim);
+    margin-bottom: 8px;
+}
+
+.opponent-dice-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.mini-dice {
+    width: 24px;
+    height: 24px;
+    background: var(--cup-bg);
+    border: 1.5px solid var(--cup-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--gold);
+}
+
+.mini-dice.revealed {
+    background: var(--dice-bg);
+    color: var(--dice-dot);
+    border-color: var(--dice-border);
+}
+
+.game-info-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 0;
+}
+
+.round-indicator {
+    font-size: 12px;
+    color: var(--ivory-dim);
+    letter-spacing: 2px;
+    background: rgba(212, 168, 71, 0.1);
+    padding: 4px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 168, 71, 0.2);
+}
+
+.bid-display {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 16px 24px;
+    border: 2px solid rgba(212, 168, 71, 0.2);
+    text-align: center;
+    min-width: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bid-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.bid-placeholder {
+    color: var(--ivory-dim);
+    font-size: 14px;
+}
+
+.bid-content {
+    animation: bidPopIn 0.3s ease;
+}
+
+@keyframes bidPopIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.bid-player-name {
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+
+.bid-value {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--ivory);
+    letter-spacing: 2px;
+}
+
+.bid-value .bid-count {
+    color: var(--gold-light);
+}
+
+.bid-value .bid-face {
+    color: var(--red-light);
+}
+
+.bid-wild-note {
+    font-size: 11px;
+    color: var(--ivory-dim);
+    margin-top: 4px;
+}
+
+.turn-indicator {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    animation: turnPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes turnPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.player-area {
+    flex-shrink: 0;
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 12px 16px;
+    border: 1px solid rgba(212, 168, 71, 0.15);
+}
+
+.player-area.active-turn {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px var(--shadow-gold);
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.my-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.my-score {
+    font-size: 12px;
+    color: var(--ivory-dim);
+}
+
+.my-dice-container {
+    position: relative;
+    min-height: 60px;
+}
+
+.dice-cup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.dice-cup:active {
+    transform: scale(0.96);
+}
+
+.dice-cup.shaking {
+    animation: cupShake 0.5s ease-in-out;
+}
+
+@keyframes cupShake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    10% { transform: translateX(-8px) rotate(-5deg); }
+    20% { transform: translateX(8px) rotate(5deg); }
+    30% { transform: translateX(-6px) rotate(-3deg); }
+    40% { transform: translateX(6px) rotate(3deg); }
+    50% { transform: translateX(-4px) rotate(-2deg); }
+    60% { transform: translateX(4px) rotate(2deg); }
+    70% { transform: translateX(-2px) rotate(-1deg); }
+    80% { transform: translateX(2px) rotate(1deg); }
+    90% { transform: translateX(-1px) rotate(0deg); }
+}
+
+.cup-body {
+    background: linear-gradient(135deg, var(--cup-bg), #6a3030);
+    border: 2px solid var(--cup-border);
+    border-radius: 12px;
+    padding: 14px 28px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.cup-lid {
+    width: 100%;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+.cup-text {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.my-dice {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.my-dice.hidden {
+    display: none;
+}
+
+.dice {
+    width: 44px;
+    height: 44px;
+    background: var(--dice-bg);
+    border: 2px solid var(--dice-border);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 5px;
+    gap: 1px;
+    position: relative;
+    animation: diceAppear 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+@keyframes diceAppear {
+    0% { transform: scale(0) rotateY(180deg); opacity: 0; }
+    100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+}
+
+.dice.reveal-anim {
+    animation: diceReveal 0.5s ease;
+}
+
+@keyframes diceReveal {
+    0% { transform: rotateY(180deg) scale(0.8); }
+    50% { transform: rotateY(90deg) scale(1.1); }
+    100% { transform: rotateY(0deg) scale(1); }
+}
+
+.dot {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.dot.visible {
+    background: var(--dice-dot);
+}
+
+.dot.wild {
+    background: var(--red);
+}
+
+.action-area {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+
+.action-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 14px 8px;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 64px;
+}
+
+.action-btn:active:not(:disabled) {
+    transform: scale(0.93);
+}
+
+.action-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.roll-btn {
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    color: #fff;
+    box-shadow: 0 4px 12px var(--shadow-red);
+}
+
+.roll-btn:active:not(:disabled) {
+    box-shadow: 0 2px 6px var(--shadow-red);
+}
+
+.bid-btn {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--bg-dark);
+    box-shadow: 0 4px 12px var(--shadow-gold);
+}
+
+.challenge-btn {
+    background: linear-gradient(135deg, #1e6e3e, var(--green));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.action-icon {
+    font-size: 22px;
+}
+
+.action-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-main);
+    border-radius: 20px 20px 0 0;
+    padding: 24px;
+    animation: slideUp 0.3s ease;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--bg-card);
+    color: var(--ivory-dim);
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.current-bid-info {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--ivory-dim);
+    border: 1px solid rgba(212, 168, 71, 0.15);
+}
+
+.current-bid-info strong {
+    color: var(--gold);
+}
+
+.bid-section {
+    margin-bottom: 18px;
+}
+
+.bid-label {
+    font-size: 13px;
+    color: var(--text-gold);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.bid-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.counter-btn {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--gold-dark);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-btn:active {
+    background: var(--gold);
+    color: var(--bg-dark);
+    transform: scale(0.9);
+}
+
+.counter-value {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ivory);
+    min-width: 50px;
+    text-align: center;
+}
+
+.face-selector {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.face-btn {
+    aspect-ratio: 1;
+    border: 2px solid var(--gold-dark);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.face-btn.active {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px var(--shadow-gold);
+}
+
+.face-btn:active {
+    transform: scale(0.9);
+}
+
+.bid-validation {
+    font-size: 13px;
+    text-align: center;
+    min-height: 20px;
+    margin-bottom: 12px;
+    color: var(--red-light);
+}
+
+.bid-validation.valid {
+    color: var(--green);
+}
+
+.result-modal-content {
+    text-align: center;
+}
+
+.result-header {
+    margin-bottom: 20px;
+}
+
+.result-icon {
+    font-size: 56px;
+    margin-bottom: 10px;
+    animation: resultBounce 0.6s ease;
+}
+
+@keyframes resultBounce {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.result-title {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.result-title.win {
+    color: var(--gold);
+}
+
+.result-title.lose {
+    color: var(--red-light);
+}
+
+.result-details {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ivory);
+    border: 1px solid rgba(212, 168, 71, 0.15);
+}
+
+.result-details .highlight {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.result-details .danger {
+    color: var(--red-light);
+    font-weight: 700;
+}
+
+.all-dice-reveal {
+    margin-bottom: 20px;
+}
+
+.reveal-player {
+    margin-bottom: 12px;
+}
+
+.reveal-player-name {
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.reveal-dice-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.reveal-dice {
+    width: 36px;
+    height: 36px;
+    background: var(--dice-bg);
+    border: 2px solid var(--dice-border);
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 4px;
+    gap: 1px;
+    animation: diceReveal 0.5s ease both;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.reveal-dice.target-match {
+    border-color: var(--gold);
+    box-shadow: 0 0 8px var(--shadow-gold);
+}
+
+.reveal-dice.wild-match {
+    border-color: var(--red-light);
+    box-shadow: 0 0 8px var(--shadow-red);
+}
+
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(0, 0, 0, 0.85);
+    color: var(--ivory);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    text-align: center;
+    max-width: 80%;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+@media (max-height: 640px) {
+    .setup-container { padding: 20px 20px 24px; }
+    .logo-area { margin-bottom: 16px; }
+    .game-title { font-size: 32px; }
+    .dice-decoration { margin-bottom: 8px; }
+    .deco-dice { width: 32px; height: 32px; }
+    .setup-section { margin-bottom: 12px; }
+    .action-btn { padding: 10px 6px; min-height: 52px; }
+    .action-icon { font-size: 18px; }
+    .dice { width: 38px; height: 38px; padding: 4px; }
+}
+
+@media (min-width: 429px) {
+    #app {
+        border-left: 1px solid rgba(212, 168, 71, 0.1);
+        border-right: 1px solid rgba(212, 168, 71, 0.1);
+    }
+}
