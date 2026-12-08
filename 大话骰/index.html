@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="x5-fullscreen" content="true">
+    <meta name="browsermode" content="application">
+    <title>大话骰</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <div id="setup-screen" class="screen active">
+            <div class="setup-container">
+                <div class="logo-area">
+                    <div class="dice-decoration">
+                        <span class="deco-dice" data-face="1"></span>
+                        <span class="deco-dice" data-face="5"></span>
+                        <span class="deco-dice" data-face="3"></span>
+                    </div>
+                    <h1 class="game-title">大话骰</h1>
+                    <p class="game-subtitle">吹牛博弈 · 骰局风云</p>
+                </div>
+
+                <div class="setup-section">
+                    <div class="section-label">玩家人数</div>
+                    <div class="player-count-selector">
+                        <button class="count-btn" data-count="2">2人</button>
+                        <button class="count-btn active" data-count="3">3人</button>
+                        <button class="count-btn" data-count="4">4人</button>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="section-label">玩家设置</div>
+                    <div id="player-setup-list" class="player-setup-list">
+                        <div class="player-setup-item">
+                            <span class="player-tag you">你</span>
+                            <input type="text" class="player-name-input" data-index="0" value="我" maxlength="6" placeholder="输入昵称">
+                        </div>
+                        <div class="player-setup-item">
+                            <span class="player-tag ai">AI</span>
+                            <input type="text" class="player-name-input" data-index="1" value="赌神" maxlength="6" placeholder="输入昵称">
+                        </div>
+                        <div class="player-setup-item">
+                            <span class="player-tag ai">AI</span>
+                            <input type="text" class="player-name-input" data-index="2" value="千王" maxlength="6" placeholder="输入昵称">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="section-label">癞子规则</div>
+                    <div class="rule-toggle">
+                        <span class="rule-label">1点当万能牌</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="wild-one-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn pulse-btn">
+                    <span class="btn-icon">🎲</span> 开始博弈
+                </button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+
+            <div id="opponents-area" class="opponents-area">
+            </div>
+
+            <div class="game-info-area">
+                <div id="round-indicator" class="round-indicator">第 1 局</div>
+                <div id="bid-display" class="bid-display">
+                    <div class="bid-placeholder">摇骰开始游戏</div>
+                </div>
+                <div id="turn-indicator" class="turn-indicator"></div>
+            </div>
+
+            <div class="player-area">
+                <div class="player-header">
+                    <span id="my-name" class="my-name">我</span>
+                    <span id="my-score" class="my-score">积分: 0</span>
+                </div>
+                <div id="my-dice-container" class="my-dice-container">
+                    <div id="dice-cup" class="dice-cup" onclick="toggleMyDice()">
+                        <div class="cup-body">
+                            <div class="cup-lid"></div>
+                            <div class="cup-text">点击查看</div>
+                        </div>
+                    </div>
+                    <div id="my-dice" class="my-dice hidden">
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <button id="roll-btn" class="action-btn roll-btn" onclick="rollDice()">
+                    <span class="action-icon">🎲</span>
+                    <span class="action-text">摇一摇</span>
+                </button>
+                <button id="bid-btn" class="action-btn bid-btn" onclick="openBidModal()" disabled>
+                    <span class="action-icon">📢</span>
+                    <span class="action-text">叫号</span>
+                </button>
+                <button id="challenge-btn" class="action-btn challenge-btn" onclick="challenge()" disabled>
+                    <span class="action-icon">🔍</span>
+                    <span class="action-text">开盅</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="bid-modal" class="modal">
+            <div class="modal-overlay" onclick="closeBidModal()"></div>
+            <div class="modal-content bid-modal-content">
+                <div class="modal-header">
+                    <h2>叫号</h2>
+                    <button class="modal-close" onclick="closeBidModal()">✕</button>
+                </div>
+                <div id="current-bid-info" class="current-bid-info"></div>
+                <div class="bid-section">
+                    <div class="bid-label">数量 (M)</div>
+                    <div class="bid-counter">
+                        <button class="counter-btn" onclick="adjustBidCount(-1)">−</button>
+                        <span id="bid-count-display" class="counter-value">1</span>
+                        <button class="counter-btn" onclick="adjustBidCount(1)">+</button>
+                    </div>
+                </div>
+                <div class="bid-section">
+                    <div class="bid-label">点数 (N)</div>
+                    <div class="face-selector" id="face-selector">
+                        <button class="face-btn" data-face="2">2</button>
+                        <button class="face-btn" data-face="3">3</button>
+                        <button class="face-btn" data-face="4">4</button>
+                        <button class="face-btn" data-face="5">5</button>
+                        <button class="face-btn" data-face="6">6</button>
+                    </div>
+                </div>
+                <div id="bid-validation" class="bid-validation"></div>
+                <button id="confirm-bid-btn" class="primary-btn" onclick="confirmBid()" disabled>确认叫号</button>
+            </div>
+        </div>
+
+        <div id="result-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content result-modal-content">
+                <div id="result-header" class="result-header">
+                    <div id="result-icon" class="result-icon"></div>
+                    <h2 id="result-title" class="result-title"></h2>
+                </div>
+                <div id="result-details" class="result-details"></div>
+                <div id="all-dice-reveal" class="all-dice-reveal"></div>
+                <button id="next-round-btn" class="primary-btn" onclick="nextRound()">下一局</button>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
